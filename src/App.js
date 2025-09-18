@@ -1,24 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Login from "./Pages/login";
+import Signup from "./Pages/signup";
+import { BrowserRouter as Router,Routes,Route, Link } from "react-router-dom";
+import Home from "./Pages/Home";
+import LoginForm from "./Pages/login";
+import SignupForm from "./Pages/signup";
+import Sidebar from "./Component/Sidebar";
+import { Navigate } from "react-router-dom";
 
 function App() {
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+
+        <Route path="/" element={<Home/>} />
+        <Route path="/signup" element={<SignupForm />} />
+        <Route path="/login" element={<LoginForm/>} />
+      </Routes>
+    </Router>
+    // <div className="App">
+      
+    //     <p>
+    //       <h1>Login Page</h1>
+    //     </p>
+    //     <Login />
+    //     <Signup/>
+    // </div>
+
   );
 }
 
